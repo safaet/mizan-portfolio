@@ -86,7 +86,7 @@ contact:
   facebookPage: https://www.facebook.com/mizanurrahman10ngopal
   facebookProfile: https://www.facebook.com/mohammod.mizanur.rahaman.2024
   office: ১০ নং ঘোপাল ইউনিয়ন, ছাগলনাইয়া, ফেনী
-whatsappNumber: ""
+whatsappNumber: "8801306726612"
 wards:
   - "১"
   - "২"
