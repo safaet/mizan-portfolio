@@ -10,7 +10,7 @@ export const siteConfig = {
   electionLabel: "ইউনিয়ন পরিষদ নির্বাচন ২০২৭",
   slogan: "[প্রার্থীর মূল স্লোগান]",
   symbolName: "[প্রতীকের নাম]",
-  photo: "/candidate.jpg",
+  photo: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/934379665_122392604576002343_253787447745038333_n-ITU51UIx9xpTGSCLb6AW39oyvTNZmD.jpg",
   symbolImage: "/symbol.png",
   bio: [
     "[প্রার্থীর জন্ম, পরিবার ও বেড়ে ওঠা — কোন গ্রামে, কত বছর ধরে এলাকায় আছেন।]",
