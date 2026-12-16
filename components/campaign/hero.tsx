@@ -24,7 +24,7 @@ export function Hero() {
         </div>
         <div className="mx-auto w-full max-w-[320px] md:max-w-none md:justify-self-end">
           <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border-4 border-primary-foreground/90 bg-soft-surface shadow-xl">
-            <Image src={siteConfig.photo} alt={siteConfig.ui.photoAlt} fill sizes="(max-width: 767px) 80vw, 360px" priority unoptimized className="scale-105 object-cover" />
+            <Image src={siteConfig.photo} alt={siteConfig.ui.photoAlt} fill sizes="(max-width: 767px) 80vw, 360px" priority className="scale-105 object-cover" />
           </div>
           {siteConfig.symbolName && (
             <div className="mt-4 flex items-center gap-4 rounded-xl bg-primary-foreground p-3 text-ink">

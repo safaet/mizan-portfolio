@@ -10,7 +10,7 @@ export const siteConfig = {
   tagline: "ন্যায় ও ইনসাফ ভিত্তিক সমাজ প্রতিষ্ঠার লক্ষ্যে",
   subTagline: "সৎ ও যোগ্য নেতৃত্বই গড়তে পারে একটি উন্নত, শান্তিপূর্ণ ও সমৃদ্ধ ইউনিয়ন",
   appeal: "১০নং ঘোপাল ইউনিয়ন-এর সর্বস্তরের জনগণের দোয়া ও সমর্থন প্রত্যাশী",
-  photo: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/934379665_122392604576002343_253787447745038333_n-ITU51UIx9xpTGSCLb6AW39oyvTNZmD.jpg",
+  photo: "/candidate.jpg",
   symbolName: "",
   symbolImage: "",
   personal: [
