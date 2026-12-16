@@ -25,7 +25,7 @@ export function Hero() {
         </div>
         <div className="mx-auto w-full max-w-[280px] md:mx-0 md:justify-self-end lg:max-w-[320px]">
           <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-2xl bg-primary-tint text-center text-sm text-ink">
-            {hasPhoto ? <Image src={siteConfig.photo} alt={siteConfig.name} fill sizes="(max-width: 768px) 80vw, 320px" unoptimized={isRemotePhoto} className="object-cover" /> : <span>প্রার্থীর ছবি</span>}
+            {hasPhoto ? <Image src={siteConfig.photo} alt={siteConfig.name} fill sizes="(max-width: 768px) 80vw, 320px" unoptimized={isRemotePhoto} className="scale-105 object-cover" /> : <span>প্রার্থীর ছবি</span>}
           </div>
           <div className="mt-3 flex items-center gap-4 rounded-xl bg-white p-3 text-ink">
             <div className="relative flex size-[72px] shrink-0 items-center justify-center overflow-hidden rounded-lg bg-soft-surface text-xs">
