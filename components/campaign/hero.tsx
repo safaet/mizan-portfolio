@@ -11,11 +11,11 @@ export function Hero() {
   const hasPhoto = isRemotePhoto || hasPublicImage(siteConfig.photo)
   const hasSymbol = hasPublicImage(siteConfig.symbolImage)
   return (
-    <section id="top" className="scroll-mt-16 bg-primary text-primary-foreground">
-      <div className="site-container grid min-h-[560px] items-center gap-12 py-16 md:grid-cols-[1fr_280px] md:py-20 lg:grid-cols-[1fr_320px]">
+    <section id="top" aria-labelledby="hero-title" className="bg-primary text-primary-foreground">
+      <div className="site-container grid items-center gap-10 py-14 md:min-h-[620px] md:grid-cols-[minmax(0,1fr)_320px] md:gap-14 md:py-20 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="max-w-3xl">
           <p className="mb-5 inline-flex rounded-full bg-highlight px-4 py-2 text-sm font-bold text-ink">{siteConfig.electionLabel} · {siteConfig.position}</p>
-          <h1 className="mb-4 font-serif text-balance text-4xl font-bold leading-[1.3] text-white sm:text-5xl lg:text-6xl">{siteConfig.name}</h1>
+          <h1 id="hero-title" className="mb-4 font-serif text-balance text-4xl font-bold leading-[1.3] text-white sm:text-5xl lg:text-6xl">{siteConfig.name}</h1>
           <p className="mb-4 text-lg leading-relaxed text-white/95">{siteConfig.union}, {siteConfig.upazila}, {siteConfig.district}</p>
           <p className="mb-7 max-w-2xl text-base leading-relaxed text-white/85">{siteConfig.slogan}</p>
           <div className="flex flex-wrap gap-3">

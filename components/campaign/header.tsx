@@ -10,9 +10,9 @@ import { siteConfig } from "@/lib/site-config"
 export function Header() {
   const [open, setOpen] = useState(false)
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur-sm">
-      <div className="site-container flex h-16 items-center justify-between">
-        <Link href="#top" className="font-serif text-lg font-bold text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+    <header className="border-b border-border bg-surface">
+      <div className="site-container flex min-h-16 items-center justify-between gap-4">
+        <Link href="#top" className="shrink-0 font-serif text-lg font-bold text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
           {siteConfig.shortName}
         </Link>
         <nav aria-label="প্রধান নেভিগেশন" className="hidden items-center gap-6 lg:flex">
