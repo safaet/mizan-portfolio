@@ -10,7 +10,7 @@ import type { SiteConfig } from "@/lib/cms"
 export function Header({ siteConfig }: { siteConfig: SiteConfig }) {
   const [open, setOpen] = useState(false)
   return (
-    <header className="border-b border-border bg-surface">
+    <header className="sticky top-0 z-50 border-b border-border bg-surface">
       <div className="site-container flex min-h-16 items-center justify-between gap-4">
         <Link href="#top" className="shrink-0 font-serif text-lg font-bold text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
           {siteConfig.shortName}
