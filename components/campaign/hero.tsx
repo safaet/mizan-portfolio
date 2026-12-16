@@ -1,37 +1,38 @@
+import { existsSync } from "node:fs"
+import path from "node:path"
 import Image from "next/image"
-import { Share2 } from "lucide-react"
+import Link from "next/link"
 import { siteConfig } from "@/lib/site-config"
 
+const hasPublicImage = (src: string) => src.startsWith("/") && existsSync(path.join(process.cwd(), "public", src.slice(1)))
+
 export function Hero() {
+  const isRemotePhoto = siteConfig.photo.startsWith("https://")
+  const hasPhoto = isRemotePhoto || hasPublicImage(siteConfig.photo)
+  const hasSymbol = hasPublicImage(siteConfig.symbolImage)
   return (
-    <section id="top" aria-labelledby="hero-title" className="border-b-4 border-highlight bg-primary text-primary-foreground">
-      <div className="site-container grid items-center gap-10 py-14 md:min-h-[620px] md:grid-cols-[minmax(0,1fr)_320px] md:gap-14 md:py-20 lg:grid-cols-[minmax(0,1fr)_360px]">
+    <section id="top" className="scroll-mt-16 bg-primary text-primary-foreground">
+      <div className="site-container grid min-h-[560px] items-center gap-12 py-16 md:grid-cols-[1fr_280px] md:py-20 lg:grid-cols-[1fr_320px]">
         <div className="max-w-3xl">
-          <p className="mb-4 text-sm font-semibold tracking-wide text-primary-foreground/90">{siteConfig.bismillah}</p>
-          <p className="mb-3 font-serif text-2xl font-bold leading-relaxed text-balance sm:text-3xl">{siteConfig.tagline}</p>
-          <p className="mb-6 max-w-2xl text-base leading-relaxed text-primary-foreground/90 sm:text-lg">{siteConfig.subTagline}</p>
-          <p className="mb-5 inline-flex rounded-full bg-highlight px-4 py-2 text-sm font-bold text-ink">{siteConfig.electionLabel}</p>
-          <h1 id="hero-title" className="mb-3 font-serif text-balance text-[clamp(2.5rem,6vw,4.25rem)] font-bold leading-[1.3] text-primary-foreground">{siteConfig.name}</h1>
-          <p className="mb-4 text-base leading-relaxed text-primary-foreground/95">{siteConfig.position} · {siteConfig.union}, {siteConfig.upazila}, {siteConfig.district}</p>
-          <p className="mb-7 max-w-2xl text-base leading-relaxed text-primary-foreground/90">{siteConfig.appeal}</p>
+          <p className="mb-5 inline-flex rounded-full bg-highlight px-4 py-2 text-sm font-bold text-ink">{siteConfig.electionLabel} · {siteConfig.position}</p>
+          <h1 className="mb-4 font-serif text-balance text-4xl font-bold leading-[1.3] text-white sm:text-5xl lg:text-6xl">{siteConfig.name}</h1>
+          <p className="mb-4 text-lg leading-relaxed text-white/95">{siteConfig.union}, {siteConfig.upazila}, {siteConfig.district}</p>
+          <p className="mb-7 max-w-2xl text-base leading-relaxed text-white/85">{siteConfig.slogan}</p>
           <div className="flex flex-wrap gap-3">
-            <a href="#vision" className="inline-flex min-h-12 items-center justify-center rounded-lg bg-primary-foreground px-5 text-sm font-bold text-primary transition-colors hover:bg-soft-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground">{siteConfig.ui.heroVision}</a>
-            <a href={siteConfig.contact.facebookPage} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-primary-foreground/80 px-5 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary-foreground/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground">
-              <Share2 aria-hidden="true" className="size-4" />
-              {siteConfig.ui.followFacebook}
-            </a>
+            <Link href="#promises" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-white px-5 text-sm font-semibold text-primary transition-colors hover:bg-primary-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">অঙ্গীকার দেখুন</Link>
+            <Link href="#volunteer" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white bg-transparent px-5 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">স্বেচ্ছাসেবক হোন</Link>
           </div>
         </div>
-        <div className="mx-auto w-full max-w-[320px] md:max-w-none md:justify-self-end">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border-4 border-primary-foreground/90 bg-soft-surface shadow-xl">
-            <Image src={siteConfig.photo} alt={siteConfig.ui.photoAlt} fill sizes="(max-width: 767px) 80vw, 360px" priority className="scale-105 object-cover" />
+        <div className="mx-auto w-full max-w-[280px] md:mx-0 md:justify-self-end lg:max-w-[320px]">
+          <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-2xl bg-primary-tint text-center text-sm text-ink">
+            {hasPhoto ? <Image src={siteConfig.photo} alt={siteConfig.name} fill sizes="(max-width: 768px) 80vw, 320px" unoptimized={isRemotePhoto} className="scale-105 object-cover" /> : <span>প্রার্থীর ছবি</span>}
           </div>
-          {siteConfig.symbolName && (
-            <div className="mt-4 flex items-center gap-4 rounded-xl bg-primary-foreground p-3 text-ink">
-              {siteConfig.symbolImage && <div className="relative size-[72px] shrink-0 overflow-hidden rounded-lg bg-soft-surface"><Image src={siteConfig.symbolImage} alt={siteConfig.symbolName} fill sizes="72px" className="object-contain p-2" /></div>}
-              <p className="font-serif text-lg font-bold">{siteConfig.symbolName} {siteConfig.ui.symbolVoteText}</p>
+          <div className="mt-3 flex items-center gap-4 rounded-xl bg-white p-3 text-ink">
+            <div className="relative flex size-[72px] shrink-0 items-center justify-center overflow-hidden rounded-lg bg-soft-surface text-xs">
+              {hasSymbol ? <Image src={siteConfig.symbolImage} alt={siteConfig.symbolName} fill sizes="72px" className="object-contain p-2" /> : <span>প্রতীক</span>}
             </div>
-          )}
+            <div><p className="text-sm text-muted-foreground">নির্বাচনী প্রতীক</p><p className="font-serif font-bold">{siteConfig.symbolName} মার্কা</p></div>
+          </div>
         </div>
       </div>
     </section>

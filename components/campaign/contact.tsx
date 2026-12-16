@@ -1,46 +1,23 @@
-import { MapPin, Phone, Share2, UserRound } from "lucide-react"
 import { siteConfig } from "@/lib/site-config"
 
-function FacebookCard({ label, href, profile = false }: { label: string; href: string; profile?: boolean }) {
-  const handle = new URL(href).pathname.split("/").filter(Boolean).join("/")
-  const Icon = profile ? UserRound : Share2
-
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="group flex min-h-28 items-start gap-4 rounded-2xl border border-primary-foreground/20 bg-primary-foreground/5 p-5 transition-colors hover:bg-primary-foreground/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight">
-      <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-highlight text-ink"><Icon aria-hidden="true" className="size-5" /></span>
-      <span className="min-w-0">
-        <span className="block font-semibold text-primary-foreground">{label}</span>
-        <span className="mt-1 block break-all text-sm leading-relaxed text-primary-foreground/75">facebook.com/{handle}</span>
-      </span>
-    </a>
-  )
-}
+const facebookHref = siteConfig.contact.facebook.startsWith("http") ? siteConfig.contact.facebook : undefined
+const phoneHref = siteConfig.contact.phone.startsWith("[") ? undefined : `tel:${siteConfig.contact.phone.replace(/[^+\d]/g, "")}`
 
 export function Contact() {
-  const phoneNumber: string = siteConfig.contact.phone
-  const phoneHref = phoneNumber ? `tel:${phoneNumber.replace(/[^+\\d]/g, "")}` : ""
-
   return (
-    <section id="contact" aria-labelledby="contact-title" className="bg-ink text-primary-foreground">
-      <div className="site-container section-padding">
-        <h2 id="contact-title" className="section-title text-primary-foreground">{siteConfig.sections.contact}</h2>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <FacebookCard label={siteConfig.ui.facebookPage} href={siteConfig.contact.facebookPage} />
-          <FacebookCard label={siteConfig.ui.facebookProfile} href={siteConfig.contact.facebookProfile} profile />
-          {phoneHref && (
-            <a href={phoneHref} className="flex min-h-28 items-center gap-4 rounded-2xl border border-primary-foreground/20 bg-primary-foreground/5 p-5 transition-colors hover:bg-primary-foreground/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight">
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-highlight text-ink"><Phone aria-hidden="true" className="size-5" /></span>
-              <span><span className="block font-semibold">{siteConfig.ui.contactPhone}</span><span className="mt-1 block break-all text-sm text-primary-foreground/75">{siteConfig.contact.phone}</span></span>
-            </a>
-          )}
-          {siteConfig.contact.office && (
-            <article className="flex min-h-28 items-center gap-4 rounded-2xl border border-primary-foreground/20 bg-primary-foreground/5 p-5">
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-highlight text-ink"><MapPin aria-hidden="true" className="size-5" /></span>
-              <span><span className="block font-semibold">{siteConfig.ui.contactOffice}</span><span className="mt-1 block leading-relaxed text-primary-foreground/75">{siteConfig.contact.office}</span></span>
-            </article>
-          )}
+    <footer id="contact" className="scroll-mt-16 bg-ink text-white">
+      <div className="site-container py-12 md:py-14">
+        <h2 className="mb-6 font-serif text-2xl font-bold">{siteConfig.sectionTitles.contact}</h2>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div><p className="mb-1 text-sm text-white/65">ফোন</p>{phoneHref ? <a className="min-h-11 font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-highlight" href={phoneHref}>{siteConfig.contact.phone}</a> : <p className="font-semibold">{siteConfig.contact.phone}</p>}</div>
+          <div><p className="mb-1 text-sm text-white/65">ফেসবুক পেজ</p>{facebookHref ? <a className="min-h-11 font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-highlight" href={facebookHref} target="_blank" rel="noopener noreferrer">{siteConfig.contact.facebook}</a> : <p className="font-semibold">{siteConfig.contact.facebook}</p>}</div>
+          <div><p className="mb-1 text-sm text-white/65">নির্বাচনী কার্যালয়</p><p className="font-semibold leading-relaxed">{siteConfig.contact.office}</p></div>
+        </div>
+        <div className="mt-8 flex flex-col gap-4 border-t border-white/15 pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="font-serif text-lg font-bold text-highlight">{siteConfig.symbolName} মার্কায় ভোট দিন</p>
+          <p className="text-sm text-white/65">{siteConfig.name} · {siteConfig.position} · {siteConfig.union}</p>
         </div>
       </div>
-    </section>
+    </footer>
   )
 }

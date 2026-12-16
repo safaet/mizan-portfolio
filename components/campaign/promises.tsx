@@ -1,41 +1,24 @@
-"use client"
+import { Droplets, FileCheck, GraduationCap, HandCoins, HeartPulse, Route, type LucideIcon } from "lucide-react"
+import { siteConfig, type PromiseIcon } from "@/lib/site-config"
 
-import { useState } from "react"
-import { Briefcase, Construction, FileSearch, GraduationCap, HandCoins, HandHeart, Handshake, HeartPulse, Plane, Scale, ShieldCheck, Siren, Tractor, Users, type LucideIcon } from "lucide-react"
-import { siteConfig, toBanglaDigits, type VisionIcon } from "@/lib/site-config"
+const icons: Record<PromiseIcon, LucideIcon> = { Route, Droplets, GraduationCap, HeartPulse, HandCoins, FileCheck }
+const digits = ["১", "২", "৩", "৪", "৫", "৬"]
 
-const icons: Record<VisionIcon, LucideIcon> = { ShieldCheck, Construction, Siren, Scale, HandCoins, Briefcase, HeartPulse, Users, Handshake, GraduationCap, Plane, FileSearch, Tractor, HandHeart }
-
-function VisionCard({ item, index }: { item: (typeof siteConfig.vision)[number]; index: number }) {
-  const [expanded, setExpanded] = useState(false)
-  const Icon = icons[item.icon]
-  const canExpand = item.body.length > 190
-
+export function Promises() {
   return (
-    <article className="flex h-full flex-col rounded-2xl border border-border bg-surface p-5 sm:p-6">
-      <div className="mb-4 flex items-center justify-between gap-4">
-        <span className="inline-flex size-10 items-center justify-center rounded-full bg-highlight/35 font-serif font-bold text-ink">{toBanglaDigits(String(index + 1))}</span>
-        <Icon aria-hidden="true" className="size-6 text-primary" />
-      </div>
-      <h3 className="mb-2 font-serif text-lg font-bold leading-relaxed text-ink">{item.title}</h3>
-      <p className={`leading-relaxed text-muted-foreground ${canExpand && !expanded ? "line-clamp-4" : ""}`}>{item.body}</p>
-      {canExpand && (
-        <button type="button" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)} className="mt-auto self-start pt-3 font-semibold text-primary underline decoration-highlight decoration-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-          {expanded ? siteConfig.ui.readLess : siteConfig.ui.readMore}
-        </button>
-      )}
-    </article>
-  )
-}
-
-export function Vision() {
-  return (
-    <section id="vision" aria-labelledby="vision-title" className="bg-soft-surface">
-      <div className="site-container section-padding">
-        <h2 id="vision-title" className="section-title">{siteConfig.sections.vision}</h2>
-        <p className="mb-8 mt-4 text-lg leading-relaxed text-muted-foreground">{siteConfig.sections.visionIntro}</p>
+    <section id="promises" className="scroll-mt-16 border-y border-border bg-surface">
+      <div className="site-container py-14 md:py-20">
+        <h2 className="section-title">{siteConfig.sectionTitles.promises}</h2>
+        <p className="mb-7 mt-2 text-muted-foreground">{siteConfig.sectionTitles.promisesSubtitle}</p>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {siteConfig.vision.map((item, index) => <VisionCard key={item.title} item={item} index={index} />)}
+          {siteConfig.promises.map((promise, index) => {
+            const Icon = icons[promise.icon]
+            return <article key={promise.title} className="rounded-2xl bg-background p-5">
+              <div className="mb-3 flex items-center gap-3"><span className="flex size-9 items-center justify-center rounded-full bg-primary-tint text-sm font-bold text-primary">{digits[index]}</span><Icon aria-hidden="true" className="size-5 text-primary" /></div>
+              <h3 className="mb-1 font-serif text-lg font-bold text-foreground">{promise.title}</h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">{promise.body}</p>
+            </article>
+          })}
         </div>
       </div>
     </section>
