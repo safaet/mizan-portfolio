@@ -1,12 +1,14 @@
 "use client"
 
+import { useState } from "react"
 import Link from "next/link"
 import { Menu } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { siteConfig } from "@/lib/site-config"
 
 export function Header() {
+  const [open, setOpen] = useState(false)
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur-sm">
       <div className="site-container flex h-16 items-center justify-between">
@@ -20,7 +22,7 @@ export function Header() {
             </a>
           ))}
         </nav>
-        <Sheet>
+        <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger render={<Button variant="outline" size="icon" className="size-11 lg:hidden" aria-label="মেনু খুলুন" /> }>
             <Menu aria-hidden="true" />
           </SheetTrigger>
@@ -30,7 +32,9 @@ export function Header() {
             </SheetHeader>
             <nav aria-label="মোবাইল নেভিগেশন" className="flex flex-col gap-1 px-4">
               {siteConfig.navigation.map((item) => (
-                <SheetClose key={item.href} render={<a href={item.href} className="flex min-h-12 items-center rounded-md px-3 font-medium text-foreground hover:bg-soft-surface focus-visible:outline-2 focus-visible:outline-primary" />}>{item.label}</SheetClose>
+                <a key={item.href} href={item.href} onClick={() => setOpen(false)} className="flex min-h-12 items-center rounded-md px-3 font-medium text-foreground hover:bg-soft-surface focus-visible:outline-2 focus-visible:outline-primary">
+                  {item.label}
+                </a>
               ))}
             </nav>
           </SheetContent>

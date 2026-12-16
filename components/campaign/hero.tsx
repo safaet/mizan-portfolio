@@ -2,7 +2,6 @@ import { existsSync } from "node:fs"
 import path from "node:path"
 import Image from "next/image"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
 import { siteConfig } from "@/lib/site-config"
 
 const hasPublicImage = (src: string) => src.startsWith("/") && existsSync(path.join(process.cwd(), "public", src.slice(1)))
@@ -19,8 +18,8 @@ export function Hero() {
           <p className="mb-4 text-lg leading-relaxed text-white/95">{siteConfig.union}, {siteConfig.upazila}, {siteConfig.district}</p>
           <p className="mb-7 max-w-2xl text-base leading-relaxed text-white/85">{siteConfig.slogan}</p>
           <div className="flex flex-wrap gap-3">
-            <Button render={<Link href="#promises" />} className="min-h-11 rounded-lg bg-white px-5 text-primary hover:bg-primary-tint">অঙ্গীকার দেখুন</Button>
-            <Button render={<Link href="#volunteer" />} variant="outline" className="min-h-11 rounded-lg border-white bg-transparent px-5 text-white hover:bg-white/10 hover:text-white">স্বেচ্ছাসেবক হোন</Button>
+            <Link href="#promises" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-white px-5 text-sm font-semibold text-primary transition-colors hover:bg-primary-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">অঙ্গীকার দেখুন</Link>
+            <Link href="#volunteer" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white bg-transparent px-5 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">স্বেচ্ছাসেবক হোন</Link>
           </div>
         </div>
         <div className="mx-auto w-full max-w-[280px] md:mx-0 md:justify-self-end lg:max-w-[320px]">
