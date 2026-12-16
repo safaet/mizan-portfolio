@@ -1,11 +1,10 @@
 import { Analytics } from '@vercel/analytics/next'
-import { Hind_Siliguri, Noto_Serif_Bengali } from 'next/font/google'
+import { Noto_Serif_Bengali } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
 import { getSiteConfig } from '@/lib/cms'
 import './globals.css'
 
-const hindSiliguri = Hind_Siliguri({ subsets: ['bengali', 'latin'], weight: ['400', '500', '600', '700'], variable: '--font-hind-siliguri', display: 'swap' })
-const notoSerifBengali = Noto_Serif_Bengali({ subsets: ['bengali'], weight: ['600', '700'], variable: '--font-noto-serif-bengali', display: 'swap' })
+const notoSerifBengali = Noto_Serif_Bengali({ subsets: ['bengali', 'latin'], weight: ['400', '500', '600', '700'], variable: '--font-noto-serif-bengali', display: 'swap' })
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteConfig = await getSiteConfig()
@@ -27,7 +26,7 @@ export const viewport: Viewport = { colorScheme: 'light', themeColor: '#FAF7F0' 
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="bn" className={`${hindSiliguri.variable} ${notoSerifBengali.variable} bg-background`}>
+    <html lang="bn" className={`${notoSerifBengali.variable} bg-background`}>
       <body className="font-sans antialiased">{children}{process.env.NODE_ENV === 'production' && <Analytics />}</body>
     </html>
   )

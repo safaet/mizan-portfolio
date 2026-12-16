@@ -24,7 +24,7 @@
   --color-card-foreground: var(--foreground);
   --color-popover: var(--surface);
   --color-popover-foreground: var(--foreground);
-  --font-sans: var(--font-hind-siliguri);
+  --font-sans: var(--font-noto-serif-bengali);
   --font-serif: var(--font-noto-serif-bengali);
   --radius: 1rem;
 }
@@ -51,7 +51,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-hind-siliguri), sans-serif; font-size: 18px; line-height: 1.6; }
+body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-noto-serif-bengali), serif; font-size: 18px; line-height: 1.6; }
 button, input, select, textarea { font: inherit; }
 .site-container { width: min(100% - 48px, 1200px); margin-inline: auto; }
 .section-title { font-family: var(--font-noto-serif-bengali), serif; font-size: clamp(1.875rem, 4vw, 2.5rem); font-weight: 700; line-height: 1.35; text-wrap: balance; }
