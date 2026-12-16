@@ -1,6 +1,6 @@
-import { siteConfig } from "@/lib/site-config"
+import type { SiteConfig } from "@/lib/cms"
 
-export function PastWork() {
+export function PastWork({ siteConfig }: { siteConfig: SiteConfig }) {
   return (
     <section id="work" className="scroll-mt-16 bg-background">
       <div className="site-container py-14 md:py-20">

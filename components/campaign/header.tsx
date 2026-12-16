@@ -5,9 +5,9 @@ import Link from "next/link"
 import { Menu } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
-import { siteConfig } from "@/lib/site-config"
+import type { SiteConfig } from "@/lib/cms"
 
-export function Header() {
+export function Header({ siteConfig }: { siteConfig: SiteConfig }) {
   const [open, setOpen] = useState(false)
   return (
     <header className="border-b border-border bg-surface">

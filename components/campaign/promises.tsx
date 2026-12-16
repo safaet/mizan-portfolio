@@ -1,10 +1,10 @@
-import { Droplets, FileCheck, GraduationCap, HandCoins, HeartPulse, Route, type LucideIcon } from "lucide-react"
-import { siteConfig, type PromiseIcon } from "@/lib/site-config"
+import { BriefcaseBusiness, Church, ClipboardCheck, GraduationCap, HandCoins, HeartHandshake, HeartPulse, House, Route, Scale, ShieldAlert, ShieldCheck, Tractor, type LucideIcon } from "lucide-react"
+import type { SiteConfig } from "@/lib/cms"
 
-const icons: Record<PromiseIcon, LucideIcon> = { Route, Droplets, GraduationCap, HeartPulse, HandCoins, FileCheck }
-const digits = ["১", "২", "৩", "৪", "৫", "৬"]
+const icons: Record<string, LucideIcon> = { ShieldCheck, Route, ShieldAlert, Scale, HandCoins, BriefcaseBusiness, HeartPulse, HeartHandshake, Church, GraduationCap, House, ClipboardCheck, Tractor }
+const digits = ["১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯", "১০", "১১", "১২", "১৩", "১৪"]
 
-export function Promises() {
+export function Promises({ siteConfig }: { siteConfig: SiteConfig }) {
   return (
     <section id="promises" className="scroll-mt-16 border-y border-border bg-surface">
       <div className="site-container py-14 md:py-20">

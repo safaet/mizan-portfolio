@@ -2,11 +2,11 @@ import { existsSync } from "node:fs"
 import path from "node:path"
 import Image from "next/image"
 import Link from "next/link"
-import { siteConfig } from "@/lib/site-config"
+import type { SiteConfig } from "@/lib/cms"
 
 const hasPublicImage = (src: string) => src.startsWith("/") && existsSync(path.join(process.cwd(), "public", src.slice(1)))
 
-export function Hero() {
+export function Hero({ siteConfig }: { siteConfig: SiteConfig }) {
   const isRemotePhoto = siteConfig.photo.startsWith("https://")
   const hasPhoto = isRemotePhoto || hasPublicImage(siteConfig.photo)
   const hasSymbol = hasPublicImage(siteConfig.symbolImage)
@@ -31,7 +31,7 @@ export function Hero() {
             <div className="relative flex size-[72px] shrink-0 items-center justify-center overflow-hidden rounded-lg bg-soft-surface text-xs">
               {hasSymbol ? <Image src={siteConfig.symbolImage} alt={siteConfig.symbolName} fill sizes="72px" className="object-contain p-2" /> : <span>প্রতীক</span>}
             </div>
-            <div><p className="text-sm text-muted-foreground">নির্বাচনী প্রতীক</p><p className="font-serif font-bold">{siteConfig.symbolName} মার্কা</p></div>
+            <div><p className="text-sm text-muted-foreground">নির্বাচনী প্রতীক</p><p className="font-serif font-bold">{siteConfig.symbolName}</p></div>
           </div>
         </div>
       </div>

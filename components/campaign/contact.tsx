@@ -1,15 +1,10 @@
 import { MapPin, Phone, Share2 } from "lucide-react"
-import { siteConfig } from "@/lib/site-config"
+import type { SiteConfig } from "@/lib/cms"
 
-const phoneHref = siteConfig.contact.phone.startsWith("[")
-  ? undefined
-  : `tel:${siteConfig.contact.phone.replace(/[^+\d]/g, "")}`
-const facebookHref = siteConfig.contact.facebook.startsWith("http")
-  ? siteConfig.contact.facebook
-  : undefined
-
-export function Contact() {
+export function Contact({ siteConfig }: { siteConfig: SiteConfig }) {
   const { contact } = siteConfig
+  const phoneDigits = contact.phone.replace(/[^+\d]/g, "")
+  const phoneHref = phoneDigits.replace(/\D/g, "").length >= 7 ? `tel:${phoneDigits}` : undefined
 
   return (
     <footer id="contact" className="bg-ink text-white">
@@ -25,18 +20,20 @@ export function Contact() {
             )}
           </div>
           <div>
-            <p className="mb-1 text-sm text-white/65">ফেসবুক পেজ</p>
-            {facebookHref ? (
-              <a href={facebookHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-highlight">
+            <p className="mb-1 text-sm text-white/65">ফেসবুক</p>
+            <div className="flex flex-col items-start gap-2">
+              <a href={contact.facebookPage} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-highlight">
                 <Share2 aria-hidden="true" className="size-4" />
-                {contact.facebook}
+                ফেসবুক পেজ
               </a>
-            ) : (
-              <p className="font-semibold">{contact.facebook}</p>
-            )}
+              <a href={contact.facebookProfile} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-highlight">
+                <Share2 aria-hidden="true" className="size-4" />
+                ব্যক্তিগত প্রোফাইল
+              </a>
+            </div>
           </div>
           <div>
-            <p className="mb-1 text-sm text-white/65">নির্বাচনী কার্যালয়</p>
+            <p className="mb-1 text-sm text-white/65">এলাকা</p>
             <p className="inline-flex items-start gap-2 font-semibold leading-relaxed">
               <MapPin aria-hidden="true" className="mt-1 size-4 shrink-0 text-highlight" />
               {contact.office}

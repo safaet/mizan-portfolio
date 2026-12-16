@@ -1,6 +1,6 @@
-import { siteConfig } from "@/lib/site-config"
+import type { SiteConfig } from "@/lib/cms"
 
-export function About() {
+export function About({ siteConfig }: { siteConfig: SiteConfig }) {
   return (
     <section id="about" className="scroll-mt-16 bg-background">
       <div className="site-container grid gap-10 py-14 md:grid-cols-[1fr_330px] md:items-start md:gap-16 md:py-20">

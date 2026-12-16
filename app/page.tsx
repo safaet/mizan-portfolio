@@ -7,6 +7,9 @@ import { Promises } from "@/components/campaign/promises"
 import { Volunteer } from "@/components/campaign/volunteer"
 import { VoteInfo } from "@/components/campaign/vote-info"
 
-export default function Home() {
-  return <><Header /><main><Hero /><About /><Promises /><PastWork /><VoteInfo /><Volunteer /></main><Contact /></>
+import { getSiteConfig } from "@/lib/cms"
+
+export default async function Home() {
+  const siteConfig = await getSiteConfig()
+  return <><Header siteConfig={siteConfig} /><main><Hero siteConfig={siteConfig} /><About siteConfig={siteConfig} /><Promises siteConfig={siteConfig} /><PastWork siteConfig={siteConfig} /><VoteInfo siteConfig={siteConfig} /><Volunteer siteConfig={siteConfig} /></main><Contact siteConfig={siteConfig} /></>
 }
