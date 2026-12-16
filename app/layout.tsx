@@ -1,49 +1,31 @@
 import { Analytics } from '@vercel/analytics/next'
+import { Hind_Siliguri, Noto_Serif_Bengali } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
+import { siteConfig } from '@/lib/site-config'
 import './globals.css'
 
+const hindSiliguri = Hind_Siliguri({ subsets: ['bengali', 'latin'], weight: ['400', '500', '600', '700'], variable: '--font-hind-siliguri', display: 'swap' })
+const notoSerifBengali = Noto_Serif_Bengali({ subsets: ['bengali'], weight: ['600', '700'], variable: '--font-noto-serif-bengali', display: 'swap' })
+
 export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
-  generator: 'v0.app',
-  icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
+  title: `${siteConfig.name} | ${siteConfig.position}, ${siteConfig.union}`,
+  description: `${siteConfig.name} — ${siteConfig.union}, ${siteConfig.upazila}, ${siteConfig.district}-এর ${siteConfig.position}। জনসেবা ও উন্নয়নের অঙ্গীকার।`,
+  openGraph: {
+    title: `${siteConfig.name} | ${siteConfig.position}`,
+    description: `${siteConfig.union}, ${siteConfig.upazila}, ${siteConfig.district}`,
+    locale: 'bn_BD',
+    type: 'website',
+    images: ['/opengraph-image'],
   },
+  icons: { icon: '/icon' },
 }
 
-export const viewport: Viewport = {
-  colorScheme: 'light dark',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: 'white' },
-    { media: '(prefers-color-scheme: dark)', color: 'black' },
-  ],
-}
+export const viewport: Viewport = { colorScheme: 'light', themeColor: '#FAF7F0' }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className="antialiased">
-        {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
-      </body>
+    <html lang="bn" className={`${hindSiliguri.variable} ${notoSerifBengali.variable} bg-background`}>
+      <body className="font-sans antialiased">{children}{process.env.NODE_ENV === 'production' && <Analytics />}</body>
     </html>
   )
 }
