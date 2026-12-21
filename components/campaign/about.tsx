@@ -1,18 +1,28 @@
 import type { SiteConfig } from "@/lib/cms"
+import { AboutBio } from "@/components/campaign/about-bio"
 
 export function About({ siteConfig }: { siteConfig: SiteConfig }) {
   return (
-    <section id="about" className="scroll-mt-16 bg-background">
-      <div className="site-container grid gap-10 py-14 md:grid-cols-[1fr_330px] md:items-start md:gap-16 md:py-20">
-        <div>
-          <h2 className="section-title mb-5">{siteConfig.sectionTitles.about}</h2>
-          <div className="flex flex-col gap-3 text-base leading-relaxed text-muted-foreground">
-            {siteConfig.bio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          </div>
+    <section id="about" className="bg-background">
+      <div className="site-container flex flex-col gap-10 py-12 md:flex-row md:items-start md:gap-16 md:py-[88px]">
+        <div className="md:flex-[999_1_35rem] md:min-w-0">
+          <p className="eyebrow mb-3 text-highlight-deep">পরিচিতি</p>
+          <h2 className="section-title text-primary">{siteConfig.sectionTitles.about}</h2>
+          <span className="mb-7 mt-5 block h-[3px] w-[3.5rem] bg-highlight md:w-[4.375rem]" />
+          <AboutBio paragraphs={siteConfig.bio} />
         </div>
-        <dl className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5 md:p-6">
-          {siteConfig.facts.map((fact) => <div key={fact.label}><dt className="text-sm text-muted-foreground">{fact.label}</dt><dd className="mt-1 font-semibold leading-relaxed text-foreground">{fact.value}</dd></div>)}
-        </dl>
+
+        <aside className="jaali rounded-[1.125rem] bg-primary p-6 text-white md:flex-[1_1_20.625rem] md:max-w-[25rem] md:p-8">
+          <h3 className="mb-6 font-serif text-xl font-bold text-highlight-soft">এক নজরে</h3>
+          <dl className="flex flex-col gap-5">
+            {siteConfig.facts.map((fact) => (
+              <div key={fact.label} className="border-s-2 border-highlight/60 ps-3.5 md:ps-4">
+                <dt className="text-[0.78125rem] tracking-wide text-on-dark-muted">{fact.label}</dt>
+                <dd className="mt-1 text-base font-semibold leading-relaxed md:text-[1.0625rem]">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
       </div>
     </section>
   )

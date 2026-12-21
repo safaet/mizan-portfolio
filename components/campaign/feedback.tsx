@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { useRef, useState } from "react"
+import { Send, ShieldCheck } from "lucide-react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
@@ -31,8 +32,8 @@ type FeedbackValues = {
   website: string
 }
 
-const inputClass = "min-h-11 rounded-lg border-input bg-background px-3 text-base"
-const selectClass = "min-h-11 w-full rounded-lg border border-input bg-background px-3 text-base text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+const inputClass = "min-h-[3.25rem] rounded-[0.625rem] border-input bg-background px-4 text-base"
+const selectClass = "min-h-[3.25rem] w-full rounded-[0.625rem] border border-input bg-background px-4 text-base text-foreground focus-visible:outline-2 focus-visible:outline-ring"
 
 export function Feedback({ content, wards }: { content: SiteConfig["feedback"]; wards: string[] }) {
   const renderedAt = useRef(Date.now())
@@ -76,27 +77,30 @@ export function Feedback({ content, wards }: { content: SiteConfig["feedback"]; 
   }
 
   return (
-    <section id="feedback" className="scroll-mt-16 border-y border-border bg-background">
-      <div className="site-container grid gap-8 py-14 md:grid-cols-[280px_1fr] md:gap-12 md:py-20">
-        <div>
-          <p className="mb-3 inline-flex rounded-full bg-primary-tint px-3 py-1 text-sm font-semibold text-primary">জনগণের মতামত</p>
-          <h2 className="section-title mb-3">{content.title}</h2>
-          <p className="text-base leading-relaxed text-muted-foreground">{content.intro}</p>
-          <p className="mt-4 rounded-2xl border border-highlight/50 bg-surface p-4 text-sm leading-relaxed text-foreground">
+    <section id="feedback" className="bg-background">
+      <div className="site-container flex flex-col gap-8 py-12 md:flex-row md:items-start md:gap-12 md:py-[88px]">
+        <div className="md:flex-[1_1_21.25rem] md:max-w-[25rem]">
+          <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary-tint px-4 py-2 text-[0.78125rem] font-semibold text-primary">
+            <ShieldCheck aria-hidden="true" className="size-4" />
+            গোপনীয় — শুধু প্রচারণা দল দেখবে
+          </p>
+          <h2 className="section-title text-primary">{content.title}</h2>
+          <p className="mt-4 text-[0.90625rem] leading-[1.85] text-muted-foreground md:text-base">{content.intro}</p>
+          <p className="mt-5 rounded-[0.875rem] border border-border-strong bg-soft-surface p-4 text-[0.84375rem] leading-[1.8] text-muted-foreground">
             প্রোটোটাইপ নোট: এই নমুনা ফর্মে কোনো তথ্য সার্ভারে পাঠানো বা সংরক্ষণ করা হয় না।
           </p>
         </div>
 
         {complete ? (
-          <div className="flex min-h-64 flex-col items-start justify-center gap-4 rounded-2xl border border-border bg-surface p-6 md:p-8" role="status" aria-live="polite">
-            <span className="flex size-12 items-center justify-center rounded-full bg-primary-tint text-2xl font-bold text-primary" aria-hidden="true">✓</span>
-            <h3 className="font-serif text-2xl font-bold text-foreground">ধন্যবাদ! আপনার বার্তা পৌঁছেছে। প্রয়োজনে আমরা আপনার সঙ্গে যোগাযোগ করব।</h3>
+          <div className="flex min-h-64 w-full flex-col items-start justify-center gap-4 rounded-[1.25rem] border border-border bg-surface p-6 md:flex-[999_1_37.5rem] md:p-10" role="status" aria-live="polite">
+            <span className="flex size-14 items-center justify-center rounded-full bg-primary text-2xl font-bold text-highlight-soft" aria-hidden="true">✓</span>
+            <h3 className="font-serif text-2xl font-bold leading-snug text-primary">ধন্যবাদ! আপনার বার্তা পৌঁছেছে। প্রয়োজনে আমরা আপনার সঙ্গে যোগাযোগ করব।</h3>
             <p className="text-sm leading-relaxed text-muted-foreground">এটি শুধু প্রোটোটাইপের নমুনা নিশ্চিতকরণ। আপনার তথ্য কোথাও পাঠানো বা সংরক্ষণ করা হয়নি।</p>
-            <Button type="button" onClick={startAgain} className="min-h-11 rounded-lg px-5">আরেকটি পাঠান</Button>
+            <Button type="button" onClick={startAgain} className="min-h-12 rounded-[0.625rem] px-6 font-bold">আরেকটি পাঠান</Button>
             <p className="text-sm leading-relaxed text-muted-foreground">গোপনীয়তা সম্পর্কে জানতে <Link href="/privacy" className="font-semibold text-primary underline underline-offset-4">গোপনীয়তা নীতি</Link> পড়ুন।</p>
           </div>
         ) : (
-          <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-5 rounded-2xl border border-border bg-surface p-5 md:p-7">
+          <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex w-full flex-col gap-5 rounded-[1.25rem] border border-border bg-surface p-5 shadow-[0_10px_34px_rgba(10,36,28,0.055)] md:flex-[999_1_37.5rem] md:p-10">
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="flex flex-col gap-2">
                 <Label htmlFor="feedback-name">নাম</Label>
@@ -137,7 +141,7 @@ export function Feedback({ content, wards }: { content: SiteConfig["feedback"]; 
                 {content.kinds.map((kind) => (
                   <label key={kind} className="cursor-pointer">
                     <input type="radio" value={kind} className="peer sr-only" {...register("kind")} />
-                    <span className="flex min-h-11 items-center rounded-lg border border-border px-4 text-sm font-medium text-foreground transition peer-checked:border-primary peer-checked:bg-primary-tint peer-checked:text-primary peer-focus-visible:outline-2 peer-focus-visible:outline-ring">{kind}</span>
+                    <span className="flex min-h-11 items-center rounded-full border border-input px-5 text-[0.90625rem] font-semibold text-muted-foreground transition peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring">{kind}</span>
                   </label>
                 ))}
               </div>
@@ -149,11 +153,11 @@ export function Feedback({ content, wards }: { content: SiteConfig["feedback"]; 
                 <Label htmlFor="feedback-message">বিস্তারিত</Label>
                 <span className="text-sm text-muted-foreground" aria-live="polite">{String(message.length).replace(/[0-9]/g, (digit) => "০১২৩৪৫৬৭৮৯"[Number(digit)])}/২০০০</span>
               </div>
-              <Textarea id="feedback-message" rows={5} maxLength={2000} aria-invalid={!!errors.message} className="min-h-32 rounded-lg border-input bg-background px-3 py-2 text-base" {...register("message")} />
+              <Textarea id="feedback-message" rows={5} maxLength={2000} aria-invalid={!!errors.message} className="min-h-36 rounded-[0.625rem] border-input bg-background px-4 py-3 text-base leading-[1.75]" {...register("message")} />
               {errors.message && <p className="text-sm text-destructive" role="alert">{errors.message.message}</p>}
             </div>
 
-            <div className="flex items-start gap-3 rounded-xl bg-background p-4">
+            <div className="flex items-start gap-3 rounded-xl border border-border-strong bg-soft-surface p-4">
               <input id="feedback-consent" type="checkbox" className="mt-1 size-5 shrink-0 accent-primary" aria-invalid={!!errors.consent} {...register("consent")} />
               <Label htmlFor="feedback-consent" className="cursor-pointer text-sm leading-relaxed">{content.consentText}</Label>
             </div>
@@ -165,7 +169,7 @@ export function Feedback({ content, wards }: { content: SiteConfig["feedback"]; 
             </div>
             {prototypeError && <p className="rounded-lg bg-destructive/10 p-3 text-sm text-destructive" role="alert">{prototypeError}</p>}
             <div className="flex flex-col items-start gap-3">
-              <Button type="submit" className="min-h-11 w-full rounded-lg px-6 sm:w-auto">পাঠান</Button>
+              <Button type="submit" className="min-h-14 w-full gap-2.5 rounded-[0.625rem] px-8 text-[1.0625rem] font-bold transition-transform hover:-translate-y-0.5 sm:w-auto">বার্তা পাঠান<Send aria-hidden="true" className="size-[18px]" /></Button>
               <p className="text-sm leading-relaxed text-muted-foreground">গোপনীয়তা সম্পর্কে জানতে <Link href="/privacy" className="font-semibold text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-primary">গোপনীয়তা নীতি</Link> পড়ুন।</p>
             </div>
           </form>

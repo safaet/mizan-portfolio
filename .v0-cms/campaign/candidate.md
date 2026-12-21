@@ -7,6 +7,15 @@ upazila: ছাগলনাইয়া
 district: ফেনী
 electionLabel: ইউনিয়ন পরিষদ নির্বাচন ২০২৭
 slogan: ন্যায় ও ইনসাফ ভিত্তিক সমাজ প্রতিষ্ঠার লক্ষ্যে—সৎ ও যোগ্য নেতৃত্বেই গড়ি একটি উন্নত, শান্তিপূর্ণ ও সমৃদ্ধ ইউনিয়ন।
+highlights:
+  - value: ১৪ দফা
+    label: উন্নয়ন ও সেবার অঙ্গীকার
+  - value: ৯টি ওয়ার্ড
+    label: সবকটিতে সমান অগ্রাধিকার
+  - value: ৪টি সংগঠন
+    label: সভাপতি ও আহ্বায়কের দায়িত্বে
+  - value: এল.এল.বি.
+    label: কামিল ও বি.এস.এস. সহ শিক্ষা
 photo: https://hebbkx1anhila5yf.public.blob.vercel-storage.com/candidate%20green%20background-tbHj7RO8IbzV3l4FqClrINU9mCwhJK.jpg
 symbolName: প্রতীক এখনো ঘোষণা হয়নি
 symbolImage: /symbol.png

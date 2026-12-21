@@ -1,5 +1,6 @@
 "use client"
 
+import { MessageCircle } from "lucide-react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
 import { z } from "zod"
@@ -18,6 +19,8 @@ const volunteerSchema = z.object({
 })
 type VolunteerValues = z.infer<typeof volunteerSchema>
 
+const fieldClass = "min-h-[3.25rem] rounded-[0.625rem] border-input bg-background px-4 text-base"
+
 export function VolunteerForm({ whatsappNumber, wards }: { whatsappNumber: string; wards: string[] }) {
   const { register, handleSubmit, control, formState: { errors } } = useForm<VolunteerValues>({ resolver: zodResolver(volunteerSchema), defaultValues: { name: "", phone: "", ward: "", message: "" } })
   const onSubmit = (values: VolunteerValues) => {
@@ -25,15 +28,15 @@ export function VolunteerForm({ whatsappNumber, wards }: { whatsappNumber: strin
     window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer")
   }
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5 md:p-6">
-      <div className="flex flex-col gap-2"><Label htmlFor="volunteer-name">আপনার নাম</Label><Input id="volunteer-name" autoComplete="name" aria-invalid={!!errors.name} {...register("name")} />{errors.name && <p className="text-sm text-destructive" role="alert">{errors.name.message}</p>}</div>
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-5 rounded-[1.25rem] border border-border bg-surface p-5 shadow-[0_10px_34px_rgba(10,36,28,0.055)] md:p-8">
+      <div className="flex flex-col gap-2"><Label htmlFor="volunteer-name">আপনার নাম</Label><Input id="volunteer-name" className={fieldClass} autoComplete="name" aria-invalid={!!errors.name} {...register("name")} />{errors.name && <p className="text-sm text-destructive" role="alert">{errors.name.message}</p>}</div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="flex flex-col gap-2"><Label htmlFor="volunteer-phone">মোবাইল নম্বর</Label><Input id="volunteer-phone" type="tel" inputMode="tel" autoComplete="tel" aria-invalid={!!errors.phone} {...register("phone")} />{errors.phone && <p className="text-sm text-destructive" role="alert">{errors.phone.message}</p>}</div>
-        <div className="flex flex-col gap-2"><Label htmlFor="volunteer-ward">ওয়ার্ড নং</Label><Controller control={control} name="ward" render={({ field }) => <Select value={field.value} onValueChange={field.onChange}><SelectTrigger id="volunteer-ward" aria-invalid={!!errors.ward} className="h-11 w-full"><SelectValue placeholder="বেছে নিন" /></SelectTrigger><SelectContent><SelectGroup>{wards.map((ward) => <SelectItem key={ward} value={ward}>{ward}</SelectItem>)}</SelectGroup></SelectContent></Select>}/>{errors.ward && <p className="text-sm text-destructive" role="alert">{errors.ward.message}</p>}</div>
+        <div className="flex flex-col gap-2"><Label htmlFor="volunteer-phone">মোবাইল নম্বর</Label><Input id="volunteer-phone" className={fieldClass} type="tel" inputMode="tel" autoComplete="tel" placeholder="০১XXXXXXXXX" aria-invalid={!!errors.phone} {...register("phone")} />{errors.phone && <p className="text-sm text-destructive" role="alert">{errors.phone.message}</p>}</div>
+        <div className="flex flex-col gap-2"><Label htmlFor="volunteer-ward">ওয়ার্ড নং</Label><Controller control={control} name="ward" render={({ field }) => <Select value={field.value} onValueChange={field.onChange}><SelectTrigger id="volunteer-ward" aria-invalid={!!errors.ward} className="min-h-[3.25rem] w-full rounded-[0.625rem] px-4 text-base"><SelectValue placeholder="বেছে নিন" /></SelectTrigger><SelectContent><SelectGroup>{wards.map((ward) => <SelectItem key={ward} value={ward}>{ward}</SelectItem>)}</SelectGroup></SelectContent></Select>}/>{errors.ward && <p className="text-sm text-destructive" role="alert">{errors.ward.message}</p>}</div>
       </div>
-      <div className="flex flex-col gap-2"><Label htmlFor="volunteer-message">কীভাবে সাহায্য করতে চান (ঐচ্ছিক)</Label><Textarea id="volunteer-message" rows={4} aria-invalid={!!errors.message} {...register("message")} /></div>
+      <div className="flex flex-col gap-2"><Label htmlFor="volunteer-message">কীভাবে সাহায্য করতে চান (ঐচ্ছিক)</Label><Textarea id="volunteer-message" rows={4} className="min-h-28 rounded-[0.625rem] px-4 py-3 text-base leading-[1.75]" aria-invalid={!!errors.message} {...register("message")} /></div>
       <div className="flex flex-wrap items-center gap-4">
-        <Button type="submit" disabled={!whatsappNumber} className="min-h-11 rounded-lg bg-primary px-5 text-white hover:bg-primary-hover">পাঠান</Button>
+        <Button type="submit" disabled={!whatsappNumber} className="min-h-14 w-full gap-2.5 rounded-[0.625rem] bg-highlight px-8 text-[1.0625rem] font-bold text-ink transition-transform hover:-translate-y-0.5 hover:bg-highlight sm:w-auto">হোয়াটসঅ্যাপে যোগ দিন<MessageCircle aria-hidden="true" className="size-[18px]" /></Button>
         {!whatsappNumber && <p className="text-sm leading-relaxed text-muted-foreground">হোয়াটসঅ্যাপ নম্বর যোগ হলে ফর্মটি চালু হবে।</p>}
       </div>
     </form>

@@ -16,7 +16,11 @@
   --color-primary-hover: var(--primary-hover);
   --color-primary-tint: var(--primary-tint);
   --color-highlight: var(--highlight);
+  --color-highlight-soft: var(--highlight-soft);
+  --color-highlight-deep: var(--highlight-deep);
+  --color-on-dark-muted: var(--on-dark-muted);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-destructive: var(--destructive);
@@ -26,40 +30,112 @@
   --color-popover-foreground: var(--foreground);
   --font-sans: var(--font-noto-serif-bengali);
   --font-serif: var(--font-noto-serif-bengali);
-  --radius: 1rem;
+  --radius: 0.875rem;
 }
 
 :root {
   color-scheme: light;
-  --background: #faf7f0;
+  /* Ground */
+  --background: #faf8f1;
   --surface: #ffffff;
-  --soft-surface: #f3eee3;
-  --foreground: #1b2430;
-  --ink: #1b2430;
-  --muted-foreground: #4a5361;
-  --primary: #0f5c46;
+  --soft-surface: #f1e9d8;
+  --foreground: #16241e;
+  --ink: #071c16;
+  --muted-foreground: #4d5a53;
+  /* Authority green */
+  --primary: #0b4a38;
   --primary-foreground: #ffffff;
-  --primary-hover: #0a3f30;
-  --primary-tint: #e6f0eb;
-  --highlight: #e9b44c;
-  --border: #e4ded2;
-  --input: #d5d0c7;
-  --ring: #0f5c46;
+  --primary-hover: #07372a;
+  --primary-tint: #e7f0ea;
+  /* Ceremonial gold */
+  --highlight: #d9a93f;
+  --highlight-soft: #efd08a;
+  --highlight-deep: #7a5813;
+  /* On dark green */
+  --on-dark-muted: #9fc4b2;
+  /* Lines */
+  --border: #eadfc9;
+  --border-strong: #e2d6bc;
+  --input: #d8cdb6;
+  --ring: #0b4a38;
   --destructive: #a32626;
-  --radius: 1rem;
+  --radius: 0.875rem;
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-noto-serif-bengali), serif; font-size: 18px; line-height: 1.6; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-noto-serif-bengali), Georgia, serif;
+  font-size: 18px;
+  /* Bengali conjuncts and the matra need room to breathe. */
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+}
+
 button, input, select, textarea { font: inherit; }
-.site-container { width: min(100% - 48px, 1200px); margin-inline: auto; }
-.section-title { font-family: var(--font-noto-serif-bengali), serif; font-size: clamp(1.875rem, 4vw, 2.5rem); font-weight: 700; line-height: 1.35; text-wrap: balance; }
-section[id], footer[id] { scroll-margin-top: 4rem; }
-::selection { background: var(--highlight); color: var(--ink); }
+
+/* These live in Tailwind's components layer on purpose: unlayered rules outrank
+   every utility, which would stop text-white, text-highlight-soft and the
+   drawer's `fixed` positioning from taking effect. */
+@layer components {
+  .site-container { width: min(100% - 48px, 1200px); margin-inline: auto; }
+
+  /* Colour is set per use (text-primary / text-white): headings sit on both
+     the ivory sections and the dark green bands. */
+  .section-title {
+    font-family: var(--font-noto-serif-bengali), serif;
+    font-size: clamp(1.6875rem, 3.4vw, 2.875rem);
+    font-weight: 700;
+    line-height: 1.32;
+    text-wrap: balance;
+  }
+
+  /* Colour is set per use: deep gold reads on ivory and sand, soft gold on
+     the dark green bands. */
+  .eyebrow {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+  }
+
+  /* Gold rule with a centred diamond, used under centred section headings. */
+  .gold-rule { display: flex; align-items: center; gap: 0.75rem; }
+  .gold-rule::before,
+  .gold-rule::after { content: ""; height: 1px; width: clamp(3rem, 8vw, 5.625rem); background: #c9a85c; }
+  .gold-rule > span { width: 9px; height: 9px; background: var(--highlight); transform: rotate(45deg); }
+
+  /* Eight-point jaali lattice behind the dark green bands. */
+  .jaali { position: relative; overflow: hidden; }
+  .jaali::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.085;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76'%3E%3Cpath d='M38 5 46 22 63 14 55 31 72 38 55 46 63 63 46 55 38 72 30 55 13 63 21 46 4 38 21 31 13 14 30 22Z' fill='none' stroke='%23efd08a'/%3E%3Ccircle cx='38' cy='38' r='3.5' fill='%23efd08a'/%3E%3C/svg%3E");
+  }
+  .jaali-faint::before { opacity: 0.07; }
+  .jaali > * { position: relative; }
+
+  /* The mihrab arch around the candidate portrait. */
+  .arch { border-radius: 50% 50% 0.875rem 0.875rem / 46% 46% 0.875rem 0.875rem; }
+}
+
+section[id], footer[id] { scroll-margin-top: 5rem; }
+::selection { background: var(--highlight-soft); color: var(--ink); }
 
 @media (max-width: 480px) {
-  .site-container { width: min(100% - 32px, 1200px); }
+  body { font-size: 17px; }
+}
+
+@layer components {
+  @media (max-width: 480px) {
+    .site-container { width: min(100% - 36px, 1200px); }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

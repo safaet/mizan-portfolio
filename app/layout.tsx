@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-export const viewport: Viewport = { colorScheme: 'light', themeColor: '#FAF7F0' }
+export const viewport: Viewport = { colorScheme: 'light', themeColor: '#0B4A38' }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

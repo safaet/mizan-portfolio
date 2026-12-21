@@ -21,6 +21,7 @@ export default defineConfig({
         district: fields.text(),
         electionLabel: fields.text(),
         slogan: fields.textarea(),
+        highlights: z.array(z.object({ value: fields.text(), label: fields.text() })),
         photo: fields.image(),
         symbolName: fields.text(),
         symbolImage: fields.image(),
