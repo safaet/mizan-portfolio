@@ -392,6 +392,7 @@ export function VoterExplorer({ index, initialWard, onLogout }: Props) {
                   type="button"
                   role="tab"
                   aria-selected={active}
+                  aria-label={`ওয়ার্ড ${bn(w.ward)} — ${bn(w.total)} জন ভোটার`}
                   onClick={() => selectWard(w.ward)}
                   className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[0.8125rem] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight lg:gap-1 lg:px-2.5 lg:text-[0.75rem] ${
                     active
@@ -400,7 +401,15 @@ export function VoterExplorer({ index, initialWard, onLogout }: Props) {
                   }`}
                 >
                   ওয়ার্ড {bn(w.ward)}
-                  <span className={active ? "text-ink/75" : "text-on-dark-muted"}>{bn(w.total)}</span>
+                  {/* The count sits in its own pill: "ওয়ার্ড ১ ৪,৬৪৬" put two
+                      numbers side by side and read as one. */}
+                  <span
+                    className={`rounded-full px-1.5 py-px text-[0.6875rem] font-bold tabular-nums ${
+                      active ? "bg-ink/15 text-ink" : "bg-highlight/10 text-on-dark-muted"
+                    }`}
+                  >
+                    {bn(w.total)}
+                  </span>
                 </button>
               )
             })}
