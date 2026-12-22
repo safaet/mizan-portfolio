@@ -32,9 +32,11 @@ export default async function VotersPage() {
         <div className="max-w-[26rem] rounded-2xl border border-highlight/25 bg-surface p-7">
           <h1 className="text-[1.25rem] font-bold text-primary">তালিকা পাওয়া যায়নি</h1>
           <p className="mt-3 text-[0.95rem] leading-relaxed text-muted-foreground">
-            সার্ভারে ভোটার তালিকার ডেটা নেই। <code className="font-mono text-[0.85em]">docs/</code> ফোল্ডারে
-            এক্সেল ফাইল রেখে{" "}
-            <code className="font-mono text-[0.85em]">node scripts/build-voter-data.mjs</code> চালান।
+            এই সার্ভারে ভোটার তালিকার ডেটা পৌঁছায়নি। স্থানীয়ভাবে চালাতে{" "}
+            <code className="font-mono text-[0.85em]">docs/</code> ফোল্ডারে এক্সেল ফাইল রেখে{" "}
+            <code className="font-mono text-[0.85em]">node scripts/build-voter-data.mjs</code> চালান। লাইভ
+            সাইটের জন্য <code className="font-mono text-[0.85em]">data/voters/</code> ফোল্ডারটি ডিপ্লয়ে
+            থাকতে হবে।
           </p>
         </div>
       </main>

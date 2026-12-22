@@ -30,7 +30,13 @@ yarn-error.log*
 next-env.d.ts
 
 # voter roll — personal data for ~25,000 private individuals.
-# This repository is public: the source workbooks and the JSON generated from
-# them must never be committed. See VOTER_LIST.md.
+# This repository is public: neither the source workbooks nor the JSON
+# generated from them may be committed. See VOTER_LIST.md.
 /docs
 /data
+
+# Never let the roll reach public/: everything under it is served as a static
+# asset with no password check at all.
+/public/docs
+/public/**/*.xlsx
+/public/**/voters
