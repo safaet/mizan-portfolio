@@ -14,7 +14,7 @@
  * rolled to keep the project's dependency list unchanged.
  */
 import { inflateRawSync } from "node:zlib"
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
 const ROOT = path.resolve(import.meta.dirname, "..")
@@ -241,6 +241,17 @@ function main() {
   }
 
   mkdirSync(OUT_DIR, { recursive: true })
+
+  // Drop ward files from an earlier run: if the workbook's wards change, a
+  // stale ward-N.json would otherwise linger and confuse anyone reading the
+  // folder.
+  const keep = new Set(["index.json", ...wards.map((w) => `ward-${w.ward}.json`)])
+  for (const file of readdirSync(OUT_DIR)) {
+    if (file.endsWith(".json") && !keep.has(file)) {
+      unlinkSync(path.join(OUT_DIR, file))
+      console.log(`  removed stale ${file}`)
+    }
+  }
 
   let written = 0
   const wardFiles = []
