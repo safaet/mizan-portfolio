@@ -4,6 +4,7 @@ import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } f
 import Link from "next/link"
 import {
   ArrowLeft,
+  ChevronDown,
   Download,
   Loader2,
   LogOut,
@@ -93,14 +94,30 @@ export function VoterExplorer({ index, initialWard, onLogout }: Props) {
 
   const [visible, setVisible] = useState(PAGE_SIZE)
   const [filtersOpen, setFiltersOpen] = useState(false)
+  const [migratedOpen, setMigratedOpen] = useState(false)
   const [detail, setDetail] = useState<VoterRow | null>(null)
 
   const deferredQuery = useDeferredValue(query)
   const deferredHouse = useDeferredValue(house)
   const resultsTop = useRef<HTMLDivElement>(null)
+  const controlsBar = useRef<HTMLDivElement>(null)
+  const shell = useRef<HTMLDivElement>(null)
 
   const ward = wards.get(wardNo)
   const referenceDate = useMemo(() => new Date(`${index.publishedAt}T00:00:00Z`), [index.publishedAt])
+
+  // Publish the sticky bar's real height so the desktop sidebar can pin just
+  // below it at any width.
+  useEffect(() => {
+    const bar = controlsBar.current
+    const root = shell.current
+    if (!bar || !root) return
+    const sync = () => root.style.setProperty("--voter-bar-h", `${bar.offsetHeight}px`)
+    sync()
+    const observer = new ResizeObserver(sync)
+    observer.observe(bar)
+    return () => observer.disconnect()
+  }, [])
 
   /* ------------------------------------------------------------ ward load */
 
@@ -108,6 +125,7 @@ export function VoterExplorer({ index, initialWard, onLogout }: Props) {
     async (next: number) => {
       setWardNo(next)
       setVisible(PAGE_SIZE)
+      setMigratedOpen(false)
       setLoadError(null)
       if (wards.has(next)) return
 
@@ -291,10 +309,10 @@ export function VoterExplorer({ index, initialWard, onLogout }: Props) {
   )
 
   return (
-    <div className="min-h-dvh bg-background pb-24 lg:pb-10">
+    <div ref={shell} className="min-h-dvh bg-background pb-24 lg:pb-10">
       {/* ------------------------------------------------------------ header */}
-      <header className="jaali sticky top-0 z-30 bg-primary shadow-[0_6px_24px_-14px_rgba(7,28,22,0.8)]">
-        <div className="site-container py-3.5">
+      <header className="jaali bg-primary">
+        <div className="site-container pt-3.5 pb-1">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <Link
@@ -317,9 +335,18 @@ export function VoterExplorer({ index, initialWard, onLogout }: Props) {
               লগআউট
             </button>
           </div>
+        </div>
+      </header>
 
+      {/* Only the controls stick: search and ward switching are needed at every
+          scroll position, the title and sign-out are not. */}
+      <div
+        ref={controlsBar}
+        className="sticky top-0 z-30 bg-primary pt-2.5 pb-2.5 shadow-[0_6px_24px_-14px_rgba(7,28,22,0.8)]"
+      >
+        <div className="site-container">
           {/* search */}
-          <div className="relative mt-3">
+          <div className="relative">
             <Search
               className="pointer-events-none absolute start-3.5 top-1/2 size-4.5 -translate-y-1/2 text-primary/60"
               aria-hidden="true"
@@ -346,7 +373,7 @@ export function VoterExplorer({ index, initialWard, onLogout }: Props) {
 
           {/* ward chips */}
           <div
-            className="-mx-5 mt-3 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden"
+            className="-mx-5 mt-2.5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden"
             role="tablist"
             aria-label="ওয়ার্ড বাছুন"
           >
@@ -359,7 +386,7 @@ export function VoterExplorer({ index, initialWard, onLogout }: Props) {
                   role="tab"
                   aria-selected={active}
                   onClick={() => selectWard(w.ward)}
-                  className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[0.8125rem] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight ${
+                  className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[0.8125rem] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight lg:gap-1 lg:px-2.5 lg:text-[0.75rem] ${
                     active
                       ? "border-highlight bg-highlight text-ink"
                       : "border-highlight/25 text-on-dark-muted hover:border-highlight/50 hover:text-highlight-soft"
@@ -372,7 +399,7 @@ export function VoterExplorer({ index, initialWard, onLogout }: Props) {
             })}
           </div>
         </div>
-      </header>
+      </div>
 
       <div className="site-container">
         {/* ward heading + counts */}
@@ -395,6 +422,41 @@ export function VoterExplorer({ index, initialWard, onLogout }: Props) {
               </div>
             ))}
           </dl>
+
+          {ward && ward.migrated.length > 0 ? (
+            <div className="mt-4">
+              <button
+                type="button"
+                onClick={() => setMigratedOpen((open) => !open)}
+                aria-expanded={migratedOpen}
+                aria-controls="migrated-list"
+                className="inline-flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-border-strong px-3.5 text-start text-[0.8125rem] font-semibold text-muted-foreground transition-colors hover:bg-soft-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                <span>মাইগ্রেট / বাদ পড়া — {bn(ward.migrated.length)} জন</span>
+                <ChevronDown
+                  className={`size-4 shrink-0 transition-transform ${migratedOpen ? "rotate-180" : ""}`}
+                  aria-hidden="true"
+                />
+              </button>
+              {migratedOpen ? (
+                <ul id="migrated-list" className="mt-2 flex flex-col gap-1.5">
+                  {ward.migrated.map((entry) => (
+                    <li
+                      key={`${entry.gender}-${entry.serial}-${entry.page}`}
+                      className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-lg bg-soft-surface px-3 py-2.5 text-[0.8125rem]"
+                    >
+                      <span className="font-semibold text-foreground">
+                        ক্রমিক {bn(entry.serial)} · {entry.gender}
+                      </span>
+                      <span className="text-muted-foreground">
+                        {entry.note} <span className="opacity-75">(পৃষ্ঠা {bn(entry.page)})</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
+          ) : null}
         </section>
 
         {loadError ? (
@@ -409,7 +471,7 @@ export function VoterExplorer({ index, initialWard, onLogout }: Props) {
 
         <div className="mt-5 lg:flex lg:items-start lg:gap-6">
           {/* ------------------------------------------------ desktop filters */}
-          <aside className="hidden lg:sticky lg:top-[11.5rem] lg:block lg:w-[17.5rem] lg:shrink-0">
+          <aside className="hidden lg:sticky lg:top-[calc(var(--voter-bar-h,11rem)+1rem)] lg:block lg:max-h-[calc(100dvh-var(--voter-bar-h,11rem)-2rem)] lg:w-[17.5rem] lg:shrink-0 lg:overflow-y-auto lg:overscroll-contain">
             <div className="rounded-2xl border border-border bg-surface p-5">{filterPanel}</div>
           </aside>
 
@@ -591,7 +653,7 @@ export function VoterExplorer({ index, initialWard, onLogout }: Props) {
       {/* ------------------------------------------------- mobile filter sheet */}
       <Sheet open={filtersOpen} onOpenChange={setFiltersOpen}>
         <SheetContent side="bottom" className="max-h-[88dvh] overflow-y-auto rounded-t-2xl bg-surface p-5">
-          <SheetTitle className="text-[1.125rem] font-bold text-primary">ফিল্টার</SheetTitle>
+          <SheetTitle className="pe-14 text-[1.125rem] font-bold text-primary">ফিল্টার</SheetTitle>
           <div className="mt-4">{filterPanel}</div>
           <button
             type="button"
@@ -608,7 +670,7 @@ export function VoterExplorer({ index, initialWard, onLogout }: Props) {
         <SheetContent side="bottom" className="max-h-[88dvh] overflow-y-auto rounded-t-2xl bg-surface p-5">
           {detail ? (
             <>
-              <SheetTitle className="pe-8 text-[1.25rem] leading-snug font-bold text-primary">
+              <SheetTitle className="pe-14 text-[1.25rem] leading-snug font-bold text-primary">
                 {detail[1]}
               </SheetTitle>
               <dl className="mt-5 flex flex-col gap-0">
