@@ -1,5 +1,8 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
+# macOS
+.DS_Store
+
 # dependencies
 /node_modules
 
@@ -25,3 +28,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# voter roll — personal data for ~25,000 private individuals.
+# This repository is public: the source workbooks and the JSON generated from
+# them must never be committed. See VOTER_LIST.md.
+/docs
+/data

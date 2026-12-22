@@ -8,6 +8,9 @@ const nextConfig = {
   },
   outputFileTracingIncludes: {
     '/**': ['./.v0-cms/**/*.md'],
+    // voter roll JSON is read at runtime by the password-gated explorer
+    '/voters': ['./data/voters/**/*.json'],
+    '/api/voters/**': ['./data/voters/**/*.json'],
   },
 }
 
