@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { Upload } from "lucide-react"
 
 import { VoterExplorer } from "@/components/voters/voter-explorer"
 import { VoterLogin } from "@/components/voters/voter-login"
@@ -34,20 +35,24 @@ export default async function VotersPage() {
           <div className="rounded-2xl border border-highlight/25 bg-surface p-7 text-center">
             <h1 className="text-[1.25rem] font-bold text-primary">তালিকা পাওয়া যায়নি</h1>
             <p className="mt-3 text-start text-[0.95rem] leading-relaxed text-muted-foreground">
-              ভোটার তালিকার ডেটা এখনো এই সার্ভারে পৌঁছায়নি।{" "}
-              <code className="font-mono text-[0.85em]">docs/</code> ফোল্ডারে এক্সেল ফাইলটি রেখে দুইটি
-              কমান্ড চালান:
+              ভোটার তালিকার ডেটা এখনো এই সার্ভারে পৌঁছায়নি। নির্বাচন কমিশনের এক্সেল ফাইল
+              আপলোড করলেই তালিকা এখানে দেখা যাবে।
             </p>
-            <ol className="mt-3 flex list-decimal flex-col gap-2 ps-5 text-start text-[0.85rem] leading-relaxed text-foreground">
-              <li>
-                <code className="font-mono text-[0.85em]">node scripts/build-voter-data.mjs</code> — এক্সেল
-                থেকে JSON তৈরি করে
-              </li>
-              <li>
-                <code className="font-mono text-[0.85em]">node scripts/import-voter-data.mjs</code> — সেই
-                JSON ডেটাবেজে তোলে
-              </li>
-            </ol>
+            {/* The upload button normally lives in the explorer header, which
+                does not render when there is no data — so the empty state has
+                to offer the way out of its own emptiness. */}
+            <Link
+              href="/voters/upload"
+              className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 text-[0.9rem] font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
+            >
+              <Upload className="size-4" aria-hidden="true" />
+              এক্সেল ফাইল আপলোড করুন
+            </Link>
+            <p className="mt-3 text-[0.78rem] leading-relaxed text-muted-foreground">
+              অথবা টার্মিনাল থেকে{" "}
+              <code className="font-mono text-[0.9em]">pnpm voters:build</code> ও{" "}
+              <code className="font-mono text-[0.9em]">pnpm voters:import</code> চালান।
+            </p>
           </div>
           <div className="mt-5 flex items-center justify-center gap-3">
             <Link
