@@ -1,19 +1,14 @@
-import { existsSync } from "node:fs"
-import path from "node:path"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 import type { SiteConfig } from "@/lib/cms"
 
-const hasPublicImage = (src: string) => src.startsWith("/") && existsSync(path.join(process.cwd(), "public", src.slice(1)))
-
 const badgeClass =
   "items-center gap-2.5 rounded-full border border-highlight/55 bg-highlight-soft/15 px-[1.125rem] py-2 text-[0.8125rem] font-semibold text-highlight-soft sm:text-sm"
 
 export function Hero({ siteConfig }: { siteConfig: SiteConfig }) {
-  const isRemotePhoto = siteConfig.photo.startsWith("https://")
-  const hasPhoto = isRemotePhoto || hasPublicImage(siteConfig.photo)
-  const hasSymbol = hasPublicImage(siteConfig.symbolImage)
+  const hasPhoto = siteConfig.photo.length > 0
+  const hasSymbol = siteConfig.symbolImage.length > 0
 
   return (
     <section id="top" aria-labelledby="hero-title" className="jaali bg-primary text-primary-foreground">
@@ -77,7 +72,6 @@ export function Hero({ siteConfig }: { siteConfig: SiteConfig }) {
                   fill
                   priority
                   sizes="(max-width: 768px) 70vw, 400px"
-                  unoptimized={isRemotePhoto}
                   className="object-cover object-top"
                 />
               ) : (
