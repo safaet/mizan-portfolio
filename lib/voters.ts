@@ -193,3 +193,11 @@ export async function getWard(ward: number): Promise<WardData | null> {
 export async function voterDataExists(): Promise<boolean> {
   return (await getVoterIndex()) !== null
 }
+
+/**
+ * Forgets everything cached above. Called after an import, otherwise this
+ * process would keep serving the roll it read before the upload.
+ */
+export function clearVoterCache(): void {
+  cache.clear()
+}

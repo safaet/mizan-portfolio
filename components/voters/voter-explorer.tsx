@@ -2,19 +2,7 @@
 
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
-import {
-  ArrowLeft,
-  ChevronDown,
-  Download,
-  Loader2,
-  LogOut,
-  RotateCcw,
-  Search,
-  SlidersHorizontal,
-  TriangleAlert,
-  Users,
-  X,
-} from "lucide-react"
+import { ArrowLeft, ChevronDown, Download, Loader2, LogOut, RotateCcw, Search, SlidersHorizontal, TriangleAlert, Upload, Users, X } from "lucide-react"
 
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet"
 import type { VoterIndex, VoterRow, WardData } from "@/lib/voter-types"
@@ -326,14 +314,25 @@ export function VoterExplorer({ index, initialWard, onLogout }: Props) {
                 ভোটার তালিকা
               </h1>
             </div>
-            <button
-              type="button"
-              onClick={() => onLogout()}
-              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-highlight/40 px-3.5 text-[0.8125rem] font-semibold text-highlight-soft transition-colors hover:bg-highlight/15"
-            >
-              <LogOut className="size-3.5" aria-hidden="true" />
-              লগআউট
-            </button>
+            <div className="flex shrink-0 items-center gap-2">
+              <Link
+                href="/voters/upload"
+                aria-label="ভোটার তালিকা আপলোড"
+                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-highlight/40 px-3.5 text-[0.8125rem] font-semibold text-highlight-soft transition-colors hover:bg-highlight/15"
+              >
+                <Upload className="size-3.5" aria-hidden="true" />
+                <span className="hidden sm:inline">আপলোড</span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => onLogout()}
+                aria-label="লগআউট"
+                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-highlight/40 px-3.5 text-[0.8125rem] font-semibold text-highlight-soft transition-colors hover:bg-highlight/15"
+              >
+                <LogOut className="size-3.5" aria-hidden="true" />
+                <span className="hidden sm:inline">লগআউট</span>
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -373,7 +372,10 @@ export function VoterExplorer({ index, initialWard, onLogout }: Props) {
 
           {/* ward chips */}
           <div
-            className="-mx-5 mt-2.5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden"
+            // The bleed has to equal .site-container's gutter exactly: 18px at
+            // <=480px and 24px above. At -mx-5 (20px) the strip overhung the
+            // viewport by 2px and the whole page scrolled sideways.
+            className="-mx-[18px] mt-2.5 flex gap-2 overflow-x-auto px-[18px] pb-1 [scrollbar-width:none] min-[481px]:-mx-6 min-[481px]:px-6 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden"
             role="tablist"
             aria-label="ওয়ার্ড বাছুন"
           >

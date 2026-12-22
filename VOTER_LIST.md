@@ -70,6 +70,31 @@ A ward is still fetched whole rather than filtered in SQL: the explorer filters
 users on rural mobile data. The trigram indexes are there for the day that
 changes.
 
+## 2b. Or upload from the browser
+
+Once the tables exist, the roll can be replaced without a terminal. Sign in at
+`/voters` and use the **আপলোড** button in the header, or go straight to
+`/voters/upload`.
+
+Drop in one or more `.xlsx` files — the master workbook (all nine wards) or the
+per-ward files, in any mix. Each file shows its own progress bar and finishes
+with a row count; a file that fails says why and leaves the others alone.
+
+The page is behind the same password as the roll itself, and
+`/api/voters/import` rejects any request without that session cookie.
+
+### Why the browser does the parsing
+
+The workbook is parsed in the page, not on the server, and rows are posted in
+batches of 500. A serverless function parsing 25,766 rows and writing them in
+one request would risk its duration limit, and a timeout half-way through is
+the one failure that leaves a partly-written table. Batching also means the
+progress bar reflects real work instead of guessing.
+
+Re-uploading a ward **replaces** it: the ward's rows are deleted before the new
+ones land, so a corrected list cannot leave behind serials that no longer
+exist. Uploading one ward never touches the other eight.
+
 ## 3. Set the password
 
 The gate reads one environment variable. Without it the page refuses every
