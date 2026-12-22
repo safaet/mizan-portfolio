@@ -29,28 +29,46 @@ workbook and prints a warning if the row count disagrees. The reader is written
 against the zip and XML directly, so no extra npm dependency is needed, and it
 re-runs safely whenever the Commission publishes a correction.
 
-## 2. Publish the data to Supabase Storage
+## 2. Load the data into Supabase
 
-The generated JSON stays out of git (see section 5), so the deployed site reads
-it from a **private** Supabase Storage bucket named `voter-roll` instead:
+`data/` is gitignored and this repository is public, so the deployed site
+reads the roll from Postgres instead.
 
-```bash
-node scripts/upload-voter-data.mjs   # or: pnpm voters:upload
+Apply the migration once — Supabase → SQL Editor, or the Supabase MCP:
+
+```
+supabase/migrations/20261222120000_voter_roll.sql
 ```
 
-The script:
+It creates three tables and, importantly, enables **row-level security with no
+policies** on all of them. This project has a public anon key; without RLS a
+`voters` table would be readable by anyone through the REST endpoint. Only
+`service_role`, which bypasses RLS, can read these.
 
-- reads `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (or `SUPABASE_SECRET_KEY`)
-  from the environment, or from `.env.local` / `.env.development.local` / `.env`;
-- creates the bucket on first run, always private, and **refuses to upload if an
-  existing `voter-roll` bucket is public**;
-- upserts `index.json` and every `ward-<n>.json`, index last;
-- removes `*.json` objects from an earlier upload that are no longer produced by
-  the current workbook.
+| table | holds |
+| --- | --- |
+| `voters` | one row per voter, unique on `(ward, gender, serial)` |
+| `voter_removals` | the মাইগ্রেট / বাদ পড়া notes |
+| `voter_meta` | ward summaries, occupation and village vocabularies, totals (one jsonb row) |
 
-At runtime `lib/voters.ts` reads the bucket with the service-role key on the
-server and falls back to `data/voters/` on disk (local work). Nothing is ever
-served from `public/`. Re-run the upload whenever the workbook changes.
+Then import:
+
+```bash
+node scripts/import-voter-data.mjs   # or: pnpm voters:import
+```
+
+It upserts on `(ward, gender, serial)`, deletes wards no longer in the build,
+and prints the server's own row count so a partial import is visible. Re-run it
+whenever the workbook changes — it is idempotent.
+
+At runtime `lib/voters.ts` queries the tables with the service key, paging past
+PostgREST's 1000-row cap, and falls back to `data/voters/` when `SUPABASE_URL`
+is unset, which is what makes local development work with no database at all.
+
+A ward is still fetched whole rather than filtered in SQL: the explorer filters
+4,646 rows in memory so search stays instant, which matters more than bytes for
+users on rural mobile data. The trigram indexes are there for the day that
+changes.
 
 ## 3. Set the password
 
@@ -83,7 +101,7 @@ database, by design.
   Partitioned` over HTTPS (production, preview deployments, and the v0 preview
   iframe, which is cross-site) and `SameSite=Lax` on plain-http `localhost`.
 - Ward data is served by `/api/voters/<n>`, which checks the cookie before
-  reading anything. The JSON sits in a private bucket and in `data/`, both
+  reading anything. The rows sit in RLS-protected tables and in `data/`, both
   outside `public/`, so no file is reachable as a static asset.
 - `/voters` is `noindex, nofollow` and rendered per request.
 
@@ -108,15 +126,15 @@ git status --short | grep -E '^(A|M|\?\?) +(docs|data)/' && echo "STOP — do no
 
 The repository can stay public: the JSON is not part of the deployment at all.
 A normal push/deploy ships the code, and the running app reads the roll from the
-private `voter-roll` bucket (section 2). After deploying:
+Supabase tables (section 2). After deploying:
 
 1. Confirm `VOTER_LIST_PASSWORD` is set for the environment being opened.
-2. Confirm `node scripts/upload-voter-data.mjs` has been run since the last
+2. Confirm `node scripts/import-voter-data.mjs` has been run since the last
    workbook change.
 3. Open `/voters`, sign in, and make sure ward 1 loads.
 
 If the page says `তালিকা পাওয়া যায়নি` after signing in, the request reached the
-server but neither the bucket nor `data/voters/` had `index.json`.
+server but neither the database nor `data/voters/` had the roll.
 
 ## 7. Using it
 

@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "voters:build": "node scripts/build-voter-data.mjs",
-    "voters:upload": "node scripts/upload-voter-data.mjs"
+    "voters:import": "node scripts/import-voter-data.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",

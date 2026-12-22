@@ -44,8 +44,8 @@ export default async function VotersPage() {
                 থেকে JSON তৈরি করে
               </li>
               <li>
-                <code className="font-mono text-[0.85em]">node scripts/upload-voter-data.mjs</code> — সেই JSON
-                প্রাইভেট স্টোরেজে আপলোড করে
+                <code className="font-mono text-[0.85em]">node scripts/import-voter-data.mjs</code> — সেই
+                JSON ডেটাবেজে তোলে
               </li>
             </ol>
           </div>
