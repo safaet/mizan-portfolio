@@ -328,7 +328,7 @@ export function VoterExplorer({ index, initialWard, onLogout }: Props) {
             </div>
             <button
               type="button"
-              onClick={onLogout}
+              onClick={() => onLogout()}
               className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-highlight/40 px-3.5 text-[0.8125rem] font-semibold text-highlight-soft transition-colors hover:bg-highlight/15"
             >
               <LogOut className="size-3.5" aria-hidden="true" />
@@ -610,7 +610,18 @@ export function VoterExplorer({ index, initialWard, onLogout }: Props) {
                               {GENDER_LABEL[row[9]]}
                             </span>
                           </td>
-                          <td className="px-3.5 py-3 align-top font-semibold text-foreground">{row[1]}</td>
+                          <td className="px-3.5 py-3 align-top font-semibold text-foreground">
+                            <button
+                              type="button"
+                              onClick={(event) => {
+                                event.stopPropagation()
+                                setDetail(row)
+                              }}
+                              className="text-start underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                            >
+                              {row[1]}
+                            </button>
+                          </td>
                           <td className="px-3.5 py-3 align-top font-mono text-[0.8125rem] whitespace-nowrap text-muted-foreground">
                             {bnPlain(row[2])}
                           </td>

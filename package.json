@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "voters:build": "node scripts/build-voter-data.mjs",
+    "voters:upload": "node scripts/upload-voter-data.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",

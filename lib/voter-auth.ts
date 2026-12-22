@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto"
-import { cookies } from "next/headers"
+import { cookies, headers } from "next/headers"
 
 /**
  * Password gate for the voter roll.
@@ -75,12 +75,31 @@ export async function hasVoterAccess(): Promise<boolean> {
   return sessionValueIsValid(store.get(COOKIE_NAME)?.value)
 }
 
+type CookieSecurity = {
+  secure: boolean
+  sameSite: "none" | "lax"
+  partitioned?: boolean
+}
+
+/**
+ * The v0 preview renders the app in an iframe on a different site, and browsers
+ * only send a cookie from that context when it is SameSite=None; Secure. So the
+ * attributes follow the request's protocol rather than NODE_ENV: HTTPS (the
+ * preview, preview deployments, production) gets None + Secure + Partitioned,
+ * plain-http localhost keeps Lax.
+ */
+async function cookieSecurity(): Promise<CookieSecurity> {
+  const requestHeaders = await headers()
+  const forwardedProto = requestHeaders.get("x-forwarded-proto")?.split(",")[0]?.trim()
+  const https = forwardedProto === "https" || process.env.NODE_ENV === "production"
+  return https ? { secure: true, sameSite: "none", partitioned: true } : { secure: false, sameSite: "lax" }
+}
+
 export async function grantVoterAccess(): Promise<void> {
   const store = await cookies()
   store.set(COOKIE_NAME, createSessionValue(), {
     httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    ...(await cookieSecurity()),
     path: "/",
     maxAge: SESSION_HOURS * 60 * 60,
   })
