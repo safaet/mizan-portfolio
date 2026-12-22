@@ -313,6 +313,11 @@ export function VoterExplorer({ index, initialWard, onLogout }: Props) {
               <h1 className="-mt-1.5 truncate text-[1.125rem] leading-tight font-bold text-white sm:text-[1.375rem]">
                 ভোটার তালিকা
               </h1>
+              {/* The stat tiles below are per-ward; without this the first
+                  ward's count reads as the whole roll. */}
+              <p className="mt-0.5 truncate text-[0.75rem] text-on-dark-muted">
+                {index.union} — সর্বমোট {bn(index.totals.voters)} জন
+              </p>
             </div>
             <div className="flex shrink-0 items-center gap-2">
               <Link
@@ -414,7 +419,7 @@ export function VoterExplorer({ index, initialWard, onLogout }: Props) {
           </h2>
           <dl className="mt-4 grid grid-cols-3 gap-2.5">
             {[
-              { label: "মোট", value: wardMeta?.total ?? 0 },
+              { label: "এই ওয়ার্ডে", value: wardMeta?.total ?? 0 },
               { label: "পুরুষ", value: wardMeta?.male ?? 0 },
               { label: "মহিলা", value: wardMeta?.female ?? 0 },
             ].map((stat) => (
